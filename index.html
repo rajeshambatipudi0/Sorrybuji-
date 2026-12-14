@@ -799,12 +799,12 @@
   <div class="media-modal-backdrop" id="mediaModalBackdrop">
     <div class="media-modal">
       <h3>Add Your 5 Photos &amp; 1 Audio Track 💙</h3>
-      <p>Choose up to 5 photos for the final memory carousel and 1 audio file (MP3, WAV, M4A) to play softly in the background.</p>
+      <p>Your 5 uploaded GitHub photos are already loaded by default. You can also pick up to 5 photos or 1 audio track (MP3, WAV, M4A) here.</p>
 
       <div class="upload-box">
         <label class="upload-label-title" for="photoInput">Photos (up to 5)</label>
         <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotosSelected(event)" />
-        <div class="upload-status" id="photoStatus">Using default photos (0 of 5 custom selected)</div>
+        <div class="upload-status" id="photoStatus">Using your 5 repo photos</div>
         <div class="preview-strip" id="photoPreviewStrip"></div>
       </div>
 
@@ -891,17 +891,17 @@
         <text x="118" y="34" font-size="16" class="pulse-heart">💜</text>
         <circle cx="54" cy="44" r="11" fill="#4a4252"/>
         <circle cx="106" cy="44" r="11" fill="#4a4252"/>
-        <ellipse cx="80" cy="72" rx="32" ry="28" fill="#ffffff" stroke="#4a4252" stroke-width="2.6"/>
-        <ellipse cx="67" cy="70" rx="7" ry="5.5" transform="rotate(-15 67 70)" fill="#4a4252"/>
-        <ellipse cx="93" cy="70" rx="7" ry="5.5" transform="rotate(15 93 70)" fill="#4a4252"/>
+        <ellipse cx="80" cy="72" rx="32" ry="28" fill="#ffffff" stroke="#4a4a42" stroke-width="2.6"/>
+        <ellipse cx="67" cy="70" rx="7" ry="5.5" transform="rotate(-15 67 70)" fill="#4a4a42"/>
+        <ellipse cx="93" cy="70" rx="7" ry="5.5" transform="rotate(15 93 70)" fill="#4a4a42"/>
         <circle cx="68" cy="69" r="2.2" fill="#fff"/>
         <circle cx="92" cy="69" r="2.2" fill="#fff"/>
-        <ellipse cx="80" cy="78" rx="4" ry="2.8" fill="#4a4252"/>
-        <path d="M75 84 Q80 87 85 84" stroke="#4a4252" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="80" cy="78" rx="4" ry="2.8" fill="#4a4a42"/>
+        <path d="M75 84 Q80 87 85 84" stroke="#4a4a42" stroke-width="2" fill="none" stroke-linecap="round"/>
         <ellipse cx="58" cy="80" rx="4.5" ry="2.5" fill="#ffb3c1"/>
         <ellipse cx="102" cy="80" rx="4.5" ry="2.5" fill="#ffb3c1"/>
-        <ellipse cx="73" cy="102" rx="8" ry="10" fill="#4a4252"/>
-        <ellipse cx="87" cy="102" rx="8" ry="10" fill="#4a4252"/>
+        <ellipse cx="73" cy="102" rx="8" ry="10" fill="#4a4a42"/>
+        <ellipse cx="87" cy="102" rx="8" ry="10" fill="#4a4a42"/>
       </svg>
     </div>
     <h1 class="serif-title">I'm Truly Sorry ✨</h1>
@@ -1000,7 +1000,7 @@
 
   <script>
     // ==========================================
-    // DEFAULT CONFIG (Optional repo-hosted files)
+    // DEFAULT CONFIG (Your 5 Repo Photos)
     // ==========================================
     const CONFIG = {
       recipientName: "Buji",
@@ -1012,11 +1012,11 @@
         "You didn't deserve the way I spoke to you. I'm really sorry, Buji 🥺💙\n\n" +
         "When you're upset with me, my whole day feels off. You mean more to me than any silly argument ever could, and I promise to always listen better and choose us first ❤️✨",
       defaultPhotos: [
-        "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80"
+        "IMG-20261214-WA0024.jpg",
+        "IMG-20261214-WA0125.jpg",
+        "IMG-20261214-WA0420.jpg",
+        "IMG-20261214-WA0469.jpg",
+        "IMG-20261214-WA0597.jpg"
       ],
       defaultAudioUrl: ""
     };
@@ -1026,7 +1026,7 @@
     let activeAudioName = "";
 
     // ==========================================
-    // INDEXEDDB FOR 5 PHOTOS + 1 AUDIO TRACK
+    // INDEXEDDB FOR CUSTOM PHOTOS + 1 AUDIO TRACK
     // ==========================================
     function openMediaDb() {
       return new Promise((resolve, reject) => {
@@ -1073,6 +1073,7 @@
     }
 
     async function loadSavedMedia() {
+      renderPhotoPreview(activePhotos);
       try {
         const savedPhotos = await getMediaFromDb("photos");
         if (Array.isArray(savedPhotos) && savedPhotos.length > 0) {
@@ -1149,8 +1150,8 @@
       document.getElementById("bgAudio").removeAttribute("src");
       document.getElementById("photoInput").value = "";
       document.getElementById("audioInput").value = "";
-      document.getElementById("photoPreviewStrip").innerHTML = "";
-      document.getElementById("photoStatus").textContent = "Using default photos (0 of 5 custom selected)";
+      renderPhotoPreview(activePhotos);
+      document.getElementById("photoStatus").textContent = "Using your 5 repo photos";
       document.getElementById("audioStatus").textContent = "No custom audio selected yet";
       document.getElementById("musicToggleBtn").textContent = "🎵 Play Audio";
     }
