@@ -42,7 +42,7 @@
       position: relative;
     }
 
-    /* Floating Background Hearts */
+    /* Floating Background Hearts & Sparkles */
     .floating-hearts {
       position: fixed;
       inset: 0;
@@ -55,7 +55,7 @@
       position: absolute;
       bottom: -40px;
       font-size: 16px;
-      opacity: 0.45;
+      opacity: 0.48;
       animation: floatUp linear infinite;
     }
 
@@ -65,7 +65,7 @@
         opacity: 0;
       }
       15% {
-        opacity: 0.5;
+        opacity: 0.52;
       }
       85% {
         opacity: 0.45;
@@ -713,9 +713,9 @@
         <path d="M76 96 Q88 102 96 95" stroke="#5a4a42" stroke-width="3" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
-    <h1 class="serif-title">I Know I Hurt You</h1>
+    <h1 class="serif-title">I Know I Hurt You 😔</h1>
     <p class="subtitle" id="sub1"></p>
-    <button class="pill-btn hidden-btn" id="btn1" onclick="goToStage(2)">Continue →</button>
+    <button class="pill-btn hidden-btn" id="btn1" onclick="goToStage(2)">Continue ✨</button>
   </section>
 
   <!-- STAGE 2: You Mean Everything -->
@@ -737,9 +737,9 @@
         <path d="M80 98 C80 98 67 89 67 82 C67 78 71 75 75 75 C77.5 75 79.2 76.5 80 78 C80.8 76.5 82.5 75 85 75 C89 75 93 78 93 82 C93 89 80 98 80 98 Z" fill="#ff6b8b" stroke="#5a4a42" stroke-width="1.8" class="pulse-heart"/>
       </svg>
     </div>
-    <h1 class="serif-title">You Mean Everything</h1>
+    <h1 class="serif-title">You Mean Everything 🤍</h1>
     <p class="subtitle" id="sub2"></p>
-    <button class="pill-btn hidden-btn" id="btn2" onclick="goToStage(3)">Next →</button>
+    <button class="pill-btn hidden-btn" id="btn2" onclick="goToStage(3)">Next 💙</button>
   </section>
 
   <!-- STAGE 3: I'm Truly Sorry -->
@@ -762,28 +762,28 @@
         <ellipse cx="87" cy="102" rx="8" ry="10" fill="#4a4252"/>
       </svg>
     </div>
-    <h1 class="serif-title">I'm Truly Sorry</h1>
+    <h1 class="serif-title">I'm Truly Sorry ✨</h1>
     <p class="subtitle" id="sub3"></p>
     <button class="pill-btn hidden-btn" id="btn3" onclick="goToStage(4)">Read My Letter 💌</button>
   </section>
 
   <!-- STAGE 4: Golden Envelope -->
   <section class="stage" id="stage4">
-    <p class="env-caption">I wanted to say this the right way, here it goes...</p>
+    <p class="env-caption">I wanted to say this the right way, here it goes... 💌</p>
     <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
       <div class="envelope-back"></div>
       <div class="envelope-letter-preview">
         <div style="width: 65%; height: 6px; background: #ece5d5; border-radius: 4px; margin-bottom: 8px;"></div>
         <div style="width: 85%; height: 6px; background: #ece5d5; border-radius: 4px; margin-bottom: 12px;"></div>
         <div class="preview-hearts">
-          <span>💙</span><span>❤️</span>
+          <span>💙</span><span>❤️</span><span>✨</span>
         </div>
       </div>
       <div class="envelope-pocket"></div>
       <div class="envelope-flap"></div>
       <div class="wax-seal">♥</div>
     </div>
-    <div class="tap-hint" id="tapHint">Tap to open</div>
+    <div class="tap-hint" id="tapHint">Tap to open 💛</div>
   </section>
 
   <!-- STAGE 5: Letter & Forgiveness Prompt -->
@@ -800,7 +800,7 @@
       <div class="meter-track">
         <div class="meter-fill" id="meterFill"></div>
       </div>
-      <div class="meter-status" id="meterStatus">Still waiting for your smile...</div>
+      <div class="meter-status" id="meterStatus">Still waiting for your smile... 💙</div>
 
       <div class="btn-cluster">
         <button class="forgive-yes-btn" id="forgiveYesBtn" onclick="goToStage(6)">I forgive you 💜</button>
@@ -830,7 +830,7 @@
       </svg>
     </div>
     <h1 class="serif-title">Will you accept my apologies? 🥺</h1>
-    <p class="subtitle" style="margin-bottom: 10px;">One last promise before we celebrate, Buji...</p>
+    <p class="subtitle" style="margin-bottom: 10px;">One last promise before we celebrate, Buji ✨</p>
 
     <div class="apology-arena" id="apologyArena">
       <button class="yes-apology-btn" id="yesApologyBtn" onclick="acceptApologyFinal()">Yes 💜</button>
@@ -843,14 +843,14 @@
   <!-- STAGE 7: Celebration & Memory Carousel -->
   <section class="stage" id="stage7">
     <h1 class="serif-title">You have no idea what this means 💙</h1>
-    <p class="subtitle" style="margin-bottom: 8px;">You just made my whole day. Thank you, Buji.</p>
+    <p class="subtitle" style="margin-bottom: 8px;">You just made my whole day. Thank you, Buji ❤️✨</p>
 
     <div class="carousel-row" id="carouselRow"></div>
     <div class="dots-row" id="dotsRow"></div>
 
     <div class="final-quote-card">
       <p>"From this moment on, I promise to listen better, care deeper, and never take a single second with you for granted."</p>
-      <span>Forever yours 💙</span>
+      <span>Forever yours 💙💜</span>
     </div>
   </section>
 
@@ -865,9 +865,9 @@
       stage2Text: "I want to do better, not just say sorry 🤍",
       stage3Text: "I want to make it up to you ✨",
       letterParagraph:
-        "You didn't deserve the way I spoke to you. I'm sorry, Buji.\n\n" +
-        "When you're upset with me, everything feels incomplete. You mean more to me than my pride or any silly argument ever could, and I promise to always choose us first.",
-      // Replace these URLs with your own photos in your GitHub repo (e.g. "photo1.jpg", "photo2.jpg", "photo3.jpg")
+        "You didn't deserve the way I spoke to you. I'm really sorry, Buji 🥺💙\n\n" +
+        "When you're upset with me, my whole day feels off. You mean more to me than any silly argument ever could, and I promise to always listen better and choose us first ❤️✨",
+      // Replace these with your own photos in the repo root (e.g. "photo1.jpg", "photo2.jpg", "photo3.jpg")
       photos: [
         "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
         "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
@@ -876,10 +876,10 @@
     };
 
     // ==========================================
-    // FLOATING HEARTS BACKGROUND
+    // FLOATING HEARTS & SPARKLES BACKGROUND
     // ==========================================
     const heartsContainer = document.getElementById("floatingHearts");
-    const heartSymbols = ["💙", "💜", "🤍", "🩵"];
+    const heartSymbols = ["💙", "💜", "❤️", "✨", "🤍"];
     for (let i = 0; i < 18; i++) {
       const span = document.createElement("span");
       span.className = "bg-heart";
@@ -953,7 +953,7 @@
       envelopeOpened = true;
       const wrapper = document.getElementById("envelopeWrapper");
       wrapper.classList.add("opened");
-      document.getElementById("tapHint").textContent = "Opening your note...";
+      document.getElementById("tapHint").textContent = "Opening your note... 💌";
       setTimeout(() => {
         goToStage(5);
       }, 1250);
@@ -983,7 +983,7 @@
       "Think Again 🙈",
       "Still thinking? 🤔",
       "One more chance? 🥺",
-      "Okay fine, almost forgiven 💕"
+      "Okay fine, almost forgiven ❤️"
     ];
 
     function handleThinkAgain() {
