@@ -489,7 +489,66 @@
       gap: 6px;
     }
 
-    /* Stage 6: Celebration & Photo Carousel */
+    /* Stage 6: Runaway "No" Apology Stage */
+    .apology-arena {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 230px;
+      margin: 6px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px dashed rgba(124, 93, 250, 0.28);
+      overflow: hidden;
+    }
+
+    .yes-apology-btn {
+      background: linear-gradient(135deg, #8f72ff 0%, #6b4ce6 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 36px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(107, 76, 230, 0.38);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .yes-apology-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .no-runaway-btn {
+      background: #fff;
+      color: #e63946;
+      border: 1.5px solid rgba(230, 57, 70, 0.35);
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(45, 38, 56, 0.08);
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      z-index: 3;
+      touch-action: manipulation;
+    }
+
+    .no-tease-text {
+      font-size: 0.9rem;
+      color: var(--purple-dark);
+      font-weight: 600;
+      min-height: 24px;
+    }
+
+    /* Stage 7: Celebration & Photo Carousel */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -611,6 +670,7 @@
       .polaroid.side { width: 92px; height: 120px; }
       .polaroid.center { width: 148px; height: 180px; }
       .letter-card { padding: 22px 20px; }
+      .apology-arena { height: 210px; }
     }
   </style>
 </head>
@@ -631,12 +691,9 @@
   <!-- STAGE 1: I Know I Hurt You -->
   <section class="stage active" id="stage1">
     <div class="illustration-wrap bounce-gentle">
-      <!-- Two Cute Bears Hugging / Comforting SVG -->
       <svg width="160" height="135" viewBox="0 0 160 135">
-        <!-- Floating Mini Hearts -->
         <text x="24" y="34" font-size="16" class="pulse-heart">💙</text>
         <text x="122" y="30" font-size="15" class="pulse-heart">💜</text>
-        <!-- Left Cream Bear -->
         <circle cx="52" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
         <circle cx="76" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
         <ellipse cx="64" cy="68" rx="22" ry="20" fill="#fff8ee" stroke="#5a4a42" stroke-width="2.5"/>
@@ -645,7 +702,6 @@
         <ellipse cx="52" cy="71" rx="3.5" ry="2" fill="#ffb3c1"/>
         <path d="M61 73 Q64 76 67 73" stroke="#5a4a42" stroke-width="2" fill="none" stroke-linecap="round"/>
         <path d="M46 88 Q64 82 80 88 L82 116 Q64 120 44 116 Z" fill="#fff8ee" stroke="#5a4a42" stroke-width="2.5"/>
-        <!-- Right Brown Bear -->
         <circle cx="88" cy="48" r="10" fill="#c69c72" stroke="#5a4a42" stroke-width="2.5"/>
         <circle cx="112" cy="48" r="10" fill="#c69c72" stroke="#5a4a42" stroke-width="2.5"/>
         <ellipse cx="100" cy="68" rx="22" ry="20" fill="#d8b088" stroke="#5a4a42" stroke-width="2.5"/>
@@ -654,7 +710,6 @@
         <ellipse cx="112" cy="71" rx="3.5" ry="2" fill="#ffb3c1"/>
         <path d="M97 73 Q100 76 103 73" stroke="#5a4a42" stroke-width="2" fill="none" stroke-linecap="round"/>
         <path d="M82 88 Q100 82 116 88 L118 116 Q100 120 80 116 Z" fill="#d8b088" stroke="#5a4a42" stroke-width="2.5"/>
-        <!-- Hug Arm -->
         <path d="M76 96 Q88 102 96 95" stroke="#5a4a42" stroke-width="3" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
@@ -666,12 +721,10 @@
   <!-- STAGE 2: You Mean Everything -->
   <section class="stage" id="stage2">
     <div class="illustration-wrap bounce-gentle">
-      <!-- Cute Mochi Pillow Holding Heart SVG -->
       <svg width="160" height="135" viewBox="0 0 160 135">
         <text x="20" y="42" font-size="16" class="pulse-heart">💗</text>
         <text x="126" y="45" font-size="16" class="pulse-heart">💖</text>
         <path d="M42 42 Q80 32 118 42 Q128 76 118 108 Q80 118 42 108 Q32 76 42 42 Z" fill="#fffdf9" stroke="#5a4a42" stroke-width="2.6"/>
-        <!-- Sad Puppy Eyes -->
         <circle cx="64" cy="68" r="3.2" fill="#5a4a42"/>
         <circle cx="96" cy="68" r="3.2" fill="#5a4a42"/>
         <circle cx="63" cy="67" r="1" fill="#fff"/>
@@ -681,7 +734,6 @@
         <ellipse cx="55" cy="75" rx="4.5" ry="2.5" fill="#ffb3c1"/>
         <ellipse cx="105" cy="75" rx="4.5" ry="2.5" fill="#ffb3c1"/>
         <path d="M76 76 Q80 73 84 76" stroke="#5a4a42" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <!-- Little Heart Held in Center -->
         <path d="M80 98 C80 98 67 89 67 82 C67 78 71 75 75 75 C77.5 75 79.2 76.5 80 78 C80.8 76.5 82.5 75 85 75 C89 75 93 78 93 82 C93 89 80 98 80 98 Z" fill="#ff6b8b" stroke="#5a4a42" stroke-width="1.8" class="pulse-heart"/>
       </svg>
     </div>
@@ -693,13 +745,11 @@
   <!-- STAGE 3: I'm Truly Sorry -->
   <section class="stage" id="stage3">
     <div class="illustration-wrap bounce-gentle">
-      <!-- Apologetic Panda / Bear Bowing SVG -->
       <svg width="160" height="135" viewBox="0 0 160 135">
         <text x="118" y="34" font-size="16" class="pulse-heart">💜</text>
         <circle cx="54" cy="44" r="11" fill="#4a4252"/>
         <circle cx="106" cy="44" r="11" fill="#4a4252"/>
         <ellipse cx="80" cy="72" rx="32" ry="28" fill="#ffffff" stroke="#4a4252" stroke-width="2.6"/>
-        <!-- Eye Patches -->
         <ellipse cx="67" cy="70" rx="7" ry="5.5" transform="rotate(-15 67 70)" fill="#4a4252"/>
         <ellipse cx="93" cy="70" rx="7" ry="5.5" transform="rotate(15 93 70)" fill="#4a4252"/>
         <circle cx="68" cy="69" r="2.2" fill="#fff"/>
@@ -708,7 +758,6 @@
         <path d="M75 84 Q80 87 85 84" stroke="#4a4252" stroke-width="2" fill="none" stroke-linecap="round"/>
         <ellipse cx="58" cy="80" rx="4.5" ry="2.5" fill="#ffb3c1"/>
         <ellipse cx="102" cy="80" rx="4.5" ry="2.5" fill="#ffb3c1"/>
-        <!-- Paws Together -->
         <ellipse cx="73" cy="102" rx="8" ry="10" fill="#4a4252"/>
         <ellipse cx="87" cy="102" rx="8" ry="10" fill="#4a4252"/>
       </svg>
@@ -754,7 +803,7 @@
       <div class="meter-status" id="meterStatus">Still waiting for your smile...</div>
 
       <div class="btn-cluster">
-        <button class="forgive-yes-btn" id="forgiveYesBtn" onclick="acceptForgiveness()">I forgive you 💜</button>
+        <button class="forgive-yes-btn" id="forgiveYesBtn" onclick="goToStage(6)">I forgive you 💜</button>
         <button class="think-again-btn" id="thinkAgainBtn" onclick="handleThinkAgain()">Think Again 🙈</button>
       </div>
 
@@ -762,8 +811,37 @@
     </div>
   </section>
 
-  <!-- STAGE 6: Celebration & Memory Carousel -->
+  <!-- STAGE 6: Will You Accept My Apologies (Runaway "No" Button) -->
   <section class="stage" id="stage6">
+    <div class="illustration-wrap bounce-gentle" style="height: 120px; margin-bottom: 10px;">
+      <svg width="140" height="115" viewBox="0 0 160 135">
+        <text x="22" y="36" font-size="18" class="pulse-heart">🥺</text>
+        <text x="120" y="36" font-size="18" class="pulse-heart">💙</text>
+        <ellipse cx="80" cy="74" rx="34" ry="29" fill="#fff8ee" stroke="#5a4a42" stroke-width="2.6"/>
+        <circle cx="52" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
+        <circle cx="108" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
+        <circle cx="67" cy="70" r="3.4" fill="#5a4a42"/>
+        <circle cx="93" cy="70" r="3.4" fill="#5a4a42"/>
+        <circle cx="66" cy="69" r="1.1" fill="#fff"/>
+        <circle cx="92" cy="69" r="1.1" fill="#fff"/>
+        <ellipse cx="56" cy="78" rx="4.5" ry="2.5" fill="#ffb3c1"/>
+        <ellipse cx="104" cy="78" rx="4.5" ry="2.5" fill="#ffb3c1"/>
+        <path d="M75 82 Q80 86 85 82" stroke="#5a4a42" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="serif-title">Will you accept my apologies? 🥺</h1>
+    <p class="subtitle" style="margin-bottom: 10px;">One last promise before we celebrate, Buji...</p>
+
+    <div class="apology-arena" id="apologyArena">
+      <button class="yes-apology-btn" id="yesApologyBtn" onclick="acceptApologyFinal()">Yes 💜</button>
+      <button class="no-runaway-btn" id="noRunawayBtn">No 🙈</button>
+    </div>
+
+    <div class="no-tease-text" id="noTeaseText">Tap Yes if your heart has forgiven me 💙</div>
+  </section>
+
+  <!-- STAGE 7: Celebration & Memory Carousel -->
+  <section class="stage" id="stage7">
     <h1 class="serif-title">You have no idea what this means 💙</h1>
     <p class="subtitle" style="margin-bottom: 8px;">You just made my whole day. Thank you, Buji.</p>
 
@@ -829,7 +907,6 @@
       }, speed);
     }
 
-    // Start Stage 1 automatically
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("letterGreeting").textContent = `Hi ${CONFIG.recipientName}, 💙`;
       document.getElementById("letterSignoff").textContent = CONFIG.signOff;
@@ -837,6 +914,8 @@
       typeText(document.getElementById("sub1"), CONFIG.stage1Text, 32, () => {
         document.getElementById("btn1").classList.replace("hidden-btn", "visible-btn");
       });
+
+      setupRunawayNoButton();
     });
 
     // ==========================================
@@ -858,6 +937,8 @@
       } else if (num === 5) {
         startLetterReveal();
       } else if (num === 6) {
+        resetRunawayNoButton();
+      } else if (num === 7) {
         initCarousel();
         launchCelebration();
       }
@@ -926,13 +1007,81 @@
       }
     }
 
-    function acceptForgiveness() {
+    // ==========================================
+    // STAGE 6: RUNAWAY "NO" BUTTON LOGIC
+    // ==========================================
+    let dodgeCount = 0;
+    const teaseLines = [
+      "Nice try! That button is shy 🙈",
+      "Oops, too slow! Try Yes instead 💜",
+      "No is not an option today, Buji 🥺",
+      "My heart won't let you tap No 💙",
+      "Look how big the Yes button is getting ✨"
+    ];
+
+    function resetRunawayNoButton() {
+      dodgeCount = 0;
+      const noBtn = document.getElementById("noRunawayBtn");
+      const yesBtn = document.getElementById("yesApologyBtn");
+      noBtn.style.position = "relative";
+      noBtn.style.left = "0px";
+      noBtn.style.top = "0px";
+      noBtn.textContent = "No 🙈";
+      yesBtn.style.transform = "scale(1)";
+      document.getElementById("noTeaseText").textContent = "Tap Yes if your heart has forgiven me 💙";
+    }
+
+    function moveNoButtonAway(e) {
+      if (e) e.preventDefault();
+      const arena = document.getElementById("apologyArena");
+      const noBtn = document.getElementById("noRunawayBtn");
+      const yesBtn = document.getElementById("yesApologyBtn");
+      const teaseEl = document.getElementById("noTeaseText");
+
+      const arenaRect = arena.getBoundingClientRect();
+      const btnW = noBtn.offsetWidth || 96;
+      const btnH = noBtn.offsetHeight || 44;
+
+      const pad = 14;
+      const maxX = Math.max(pad, arenaRect.width - btnW - pad);
+      const maxY = Math.max(pad, arenaRect.height - btnH - pad);
+
+      let newX = pad + Math.random() * (maxX - pad);
+      let newY = pad + Math.random() * (maxY - pad);
+
+      // Keep "No" away from the center where "Yes" sits
+      const centerX = arenaRect.width / 2;
+      const centerY = arenaRect.height / 2;
+      if (Math.abs(newX + btnW / 2 - centerX) < 85 && Math.abs(newY + btnH / 2 - centerY) < 48) {
+        newX = newX < centerX ? pad : maxX;
+        newY = newY < centerY ? pad : maxY;
+      }
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+
+      dodgeCount++;
+      teaseEl.textContent = teaseLines[(dodgeCount - 1) % teaseLines.length];
+
+      const yesScale = Math.min(1 + dodgeCount * 0.08, 1.55);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function setupRunawayNoButton() {
+      const noBtn = document.getElementById("noRunawayBtn");
+      noBtn.addEventListener("pointerenter", moveNoButtonAway);
+      noBtn.addEventListener("touchstart", moveNoButtonAway, { passive: false });
+      noBtn.addEventListener("click", moveNoButtonAway);
+    }
+
+    function acceptApologyFinal() {
       document.getElementById("meterFill").style.width = "100%";
-      goToStage(6);
+      goToStage(7);
     }
 
     // ==========================================
-    // STAGE 6: CAROUSEL & CONFETTI CELEBRATION
+    // STAGE 7: CAROUSEL & CONFETTI CELEBRATION
     // ==========================================
     let currentPhotoIdx = 1;
 
@@ -1017,4 +1166,4 @@
     }
   </script>
 </body>
-</html> 
+</html>
