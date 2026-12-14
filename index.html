@@ -31,7 +31,7 @@
     }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       background: radial-gradient(circle at 50% 35%, #ffffff 0%, var(--bg-cream) 58%, var(--bg-warm) 100%);
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-main);
@@ -43,7 +43,6 @@
       padding-bottom: 40px;
     }
 
-    /* Floating Ambient Hearts */
     .floating-hearts {
       position: fixed;
       inset: 0;
@@ -73,7 +72,6 @@
       }
     }
 
-    /* Stage Container */
     .stage {
       position: relative;
       z-index: 2;
@@ -102,7 +100,6 @@
       }
     }
 
-    /* Cute SVG Character Containers */
     .illustration-wrap {
       width: 165px;
       height: 145px;
@@ -150,7 +147,6 @@
       font-weight: 500;
     }
 
-    /* Primary Pill Button */
     .pill-btn {
       background: linear-gradient(135deg, #8b6eff 0%, var(--purple-primary) 100%);
       color: #fff;
@@ -186,7 +182,6 @@
       transform: translateY(0);
     }
 
-    /* Stage 4: Golden Envelope */
     .env-caption {
       font-size: 1rem;
       color: var(--text-muted);
@@ -330,7 +325,6 @@
       color: var(--text-muted);
     }
 
-    /* Stage 5: Letter + Forgiveness Section */
     .letter-card {
       width: 100%;
       max-width: 540px;
@@ -477,7 +471,6 @@
       gap: 6px;
     }
 
-    /* Stage 6: Runaway "No" Apology Stage */
     .apology-arena {
       position: relative;
       width: 100%;
@@ -532,7 +525,6 @@
       min-height: 24px;
     }
 
-    /* Stage 7: Celebration & Photo Carousel */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -574,6 +566,7 @@
       transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
     .polaroid img {
@@ -660,10 +653,8 @@
 </head>
 <body>
 
-  <!-- Floating Ambient Hearts -->
   <div class="floating-hearts" id="floatingHearts"></div>
 
-  <!-- Celebration Streamers & Confetti -->
   <svg class="streamers-svg" id="streamersSvg" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="none">
     <path d="M-40,180 C180,90 260,340 480,220 C680,110 860,310 1240,140" stroke="#7c5dfa" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
     <path d="M-30,560 C210,430 340,680 590,520 C820,380 990,620 1250,470" stroke="#f7c948" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
@@ -672,7 +663,7 @@
   </svg>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- STAGE 1: I Know I Hurt You -->
+  <!-- STAGE 1 -->
   <section class="stage active" id="stage1">
     <div class="illustration-wrap bounce-gentle">
       <svg width="160" height="135" viewBox="0 0 160 135">
@@ -702,7 +693,7 @@
     <button class="pill-btn hidden-btn" id="btn1" onclick="goToStage(2)">Continue →</button>
   </section>
 
-  <!-- STAGE 2: You Mean Everything -->
+  <!-- STAGE 2 -->
   <section class="stage" id="stage2">
     <div class="illustration-wrap bounce-gentle">
       <svg width="160" height="135" viewBox="0 0 160 135">
@@ -726,7 +717,7 @@
     <button class="pill-btn hidden-btn" id="btn2" onclick="goToStage(3)">Next →</button>
   </section>
 
-  <!-- STAGE 3: I'm Truly Sorry -->
+  <!-- STAGE 3 -->
   <section class="stage" id="stage3">
     <div class="illustration-wrap bounce-gentle">
       <svg width="160" height="135" viewBox="0 0 160 135">
@@ -751,7 +742,7 @@
     <button class="pill-btn hidden-btn" id="btn3" onclick="goToStage(4)">Read My Letter 💌</button>
   </section>
 
-  <!-- STAGE 4: Golden Envelope -->
+  <!-- STAGE 4 -->
   <section class="stage" id="stage4">
     <p class="env-caption">I wanted to say this the right way, here it goes...</p>
     <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
@@ -770,7 +761,7 @@
     <div class="tap-hint" id="tapHint">Tap to open</div>
   </section>
 
-  <!-- STAGE 5: Letter & Forgiveness Prompt -->
+  <!-- STAGE 5 -->
   <section class="stage" id="stage5">
     <div class="letter-card">
       <div class="letter-greeting" id="letterGreeting"></div>
@@ -795,7 +786,7 @@
     </div>
   </section>
 
-  <!-- STAGE 6: Will You Accept My Apologies (Runaway "No" Button) -->
+  <!-- STAGE 6 -->
   <section class="stage" id="stage6">
     <div class="illustration-wrap bounce-gentle" style="height: 120px; margin-bottom: 10px;">
       <svg width="140" height="115" viewBox="0 0 160 135">
@@ -824,7 +815,7 @@
     <div class="no-tease-text" id="noTeaseText">Tap Yes if your heart has forgiven me 💙</div>
   </section>
 
-  <!-- STAGE 7: Celebration & Photo Carousel -->
+  <!-- STAGE 7 -->
   <section class="stage" id="stage7">
     <h1 class="serif-title">You have no idea what this means 💙</h1>
     <p class="subtitle" style="margin-bottom: 8px;">You just made my whole day. Thank you, Buji.</p>
@@ -841,9 +832,6 @@
   <audio id="bgAudio" loop preload="auto"></audio>
 
   <script>
-    // ==========================================
-    // REPO MEDIA CONFIG (Replace files in repo anytime)
-    // ==========================================
     const CONFIG = {
       recipientName: "Buji",
       signOff: "— Your baby 💙",
@@ -863,9 +851,6 @@
       audioTrack: "slideshow.mp3"
     };
 
-    // ==========================================
-    // BACKGROUND AUDIO (Plays from first tap on Step 1)
-    // ==========================================
     let audioUnlocked = false;
 
     function initRepoAudio() {
@@ -877,10 +862,13 @@
 
     function tryPlayRepoAudio() {
       const audioEl = document.getElementById("bgAudio");
-      if (!audioEl.src) return;
-      audioEl.play().then(() => {
-        audioUnlocked = true;
-      }).catch(() => {});
+      if (!audioEl || !audioEl.src) return;
+      const p = audioEl.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          audioUnlocked = true;
+        }).catch(() => {});
+      }
     }
 
     function armFirstInteractionAudio() {
@@ -897,9 +885,6 @@
       document.addEventListener("click", unlockHandler, { passive: true });
     }
 
-    // ==========================================
-    // FLOATING HEARTS BACKGROUND
-    // ==========================================
     const heartsContainer = document.getElementById("floatingHearts");
     const heartSymbols = ["💙", "💜", "🤍", "🩵"];
     for (let i = 0; i < 18; i++) {
@@ -913,9 +898,6 @@
       heartsContainer.appendChild(span);
     }
 
-    // ==========================================
-    // TYPEWRITER UTILITY
-    // ==========================================
     function typeText(element, text, speed = 34, callback) {
       element.textContent = "";
       let idx = 0;
@@ -943,13 +925,11 @@
       tryPlayRepoAudio();
     });
 
-    // ==========================================
-    // STAGE NAVIGATION
-    // ==========================================
     function goToStage(num) {
       tryPlayRepoAudio();
       document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
       const next = document.getElementById("stage" + num);
+      if (!next) return;
       next.classList.add("active");
 
       if (num === 2) {
@@ -970,9 +950,6 @@
       }
     }
 
-    // ==========================================
-    // STAGE 4: ENVELOPE INTERACTION
-    // ==========================================
     let envelopeOpened = false;
     function openEnvelope() {
       if (envelopeOpened) return;
@@ -986,9 +963,6 @@
       }, 1250);
     }
 
-    // ==========================================
-    // STAGE 5: LETTER & PLAYFUL FORGIVENESS
-    // ==========================================
     function startLetterReveal() {
       const bodyEl = document.getElementById("letterBody");
       typeText(bodyEl, CONFIG.letterParagraph, 26, () => {
@@ -1034,9 +1008,6 @@
       }
     }
 
-    // ==========================================
-    // STAGE 6: RUNAWAY "NO" BUTTON LOGIC
-    // ==========================================
     let dodgeCount = 0;
     const teaseLines = [
       "Nice try! That button is shy 🙈",
@@ -1106,9 +1077,6 @@
       goToStage(7);
     }
 
-    // ==========================================
-    // STAGE 7: PHOTO CAROUSEL & CONFETTI
-    // ==========================================
     let currentPhotoIdx = 0;
     let carouselTimer = null;
 
@@ -1142,13 +1110,13 @@
 
       row.innerHTML = `
         <div class="polaroid side" onclick="selectPhoto(${leftIdx})">
-          <img src="${photos[leftIdx]}" alt="Memory ${leftIdx + 1}" onerror="this.closest('.polaroid').style.display='none'" />
+          <img src="${photos[leftIdx]}" alt="Memory ${leftIdx + 1}" />
         </div>
         <div class="polaroid center">
-          <img src="${photos[currentPhotoIdx]}" alt="Memory ${currentPhotoIdx + 1}" onerror="this.alt='Add ${photos[currentPhotoIdx]} to repo'" />
+          <img src="${photos[currentPhotoIdx]}" alt="Memory ${currentPhotoIdx + 1}" />
         </div>
         <div class="polaroid side right" onclick="selectPhoto(${rightIdx})">
-          <img src="${photos[rightIdx]}" alt="Memory ${rightIdx + 1}" onerror="this.closest('.polaroid').style.display='none'" />
+          <img src="${photos[rightIdx]}" alt="Memory ${rightIdx + 1}" />
         </div>
       `;
 
@@ -1162,6 +1130,9 @@
       renderCarousel();
     }
 
+    let confettiStarted = false;
+    let confettiPieces = [];
+
     function launchCelebration() {
       document.getElementById("streamersSvg").classList.add("show");
       const canvas = document.getElementById("confetti-canvas");
@@ -1169,22 +1140,32 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const colors = ["#7c5dfa", "#f7c948", "#ff6b8b", "#4cc9f0", "#38b000", "#ff9f1c"];
-      const pieces = Array.from({ length: 130 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        w: 7 + Math.random() * 6,
-        h: 10 + Math.random() * 8,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        speedY: 2.2 + Math.random() * 3.4,
-        speedX: -1.5 + Math.random() * 3,
-        rot: Math.random() * 360,
-        rotSpeed: -4 + Math.random() * 8
-      }));
+      if (!confettiPieces.length) {
+        const colors = ["#7c5dfa", "#f7c948", "#ff6b8b", "#4cc9f0", "#38b000", "#ff9f1c"];
+        confettiPieces = Array.from({ length: 130 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: 2.2 + Math.random() * 3.4,
+          speedX: -1.5 + Math.random() * 3,
+          rot: Math.random() * 360,
+          rotSpeed: -4 + Math.random() * 8
+        }));
+      }
+
+      if (confettiStarted) return;
+      confettiStarted = true;
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
 
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
+        confettiPieces.forEach(p => {
           p.y += p.speedY;
           p.x += p.speedX;
           p.rot += p.rotSpeed;
