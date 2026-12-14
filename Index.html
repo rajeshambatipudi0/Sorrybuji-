@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fcfaf5;
+      --bg-warm: #f7f2e7;
+      --text-main: #2d2638;
+      --text-muted: #6e677a;
+      --purple-primary: #7c5dfa;
+      --purple-dark: #5e3fe0;
+      --purple-glow: rgba(124, 93, 250, 0.35);
+      --gold-env: #f7c948;
+      --gold-env-dark: #e2b027;
+      --gold-env-flap: #f3bd2e;
+      --paper-cream: #fffdf7;
+      --card-border: rgba(45, 38, 56, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, var(--bg-cream) 55%, var(--bg-warm) 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Floating Background Hearts */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 16px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.15) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    /* Stage Container */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 680px;
+      padding: 24px 20px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeScaleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .stage.active {
+      display: flex;
+    }
+
+    @keyframes fadeScaleIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Cute SVG Character Containers */
+    .illustration-wrap {
+      width: 165px;
+      height: 145px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .bounce-gentle {
+      animation: gentleBob 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .pulse-heart {
+      animation: heartBeat 1.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.22); }
+      60% { transform: scale(0.95); }
+    }
+
+    h1.serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    p.subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      min-height: 28px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    /* Primary Pill Button */
+    .pill-btn {
+      background: linear-gradient(135deg, #8b6eff 0%, var(--purple-primary) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 30px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 22px var(--purple-glow);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, opacity 0.3s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(124, 93, 250, 0.45);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hidden-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    .visible-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Stage 4: Golden Envelope */
+    .env-caption {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      font-weight: 500;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 300px;
+      height: 195px;
+      margin: 0 auto 24px;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: var(--gold-env-dark);
+      border-radius: 14px;
+      box-shadow: 0 18px 38px rgba(180, 134, 24, 0.22);
+    }
+
+    .envelope-letter-preview {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      height: 165px;
+      background: var(--paper-cream);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .envelope-wrapper.opened .envelope-letter-preview {
+      transform: translateY(-78px);
+    }
+
+    .preview-hearts {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 16px;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold-env) 50%, transparent 50.5%),
+                  linear-gradient(225deg, var(--gold-env) 50%, transparent 50.5%);
+      background-position: bottom left, bottom right;
+      background-size: 50.2% 100%;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 -2px 4px rgba(0,0,0,0.06));
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      background: #f9d15b;
+      clip-path: polygon(0 100%, 50% 15%, 100% 100%);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 115px;
+      background: var(--gold-env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 92%);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff6b8b, #d9385a);
+      box-shadow: 0 4px 10px rgba(217, 56, 90, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      z-index: 5;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .tap-hint {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--card-border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Stage 5: Letter + Forgiveness Section */
+    .letter-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--paper-cream);
+      border: 1px solid rgba(226, 176, 39, 0.25);
+      border-radius: 18px;
+      padding: 28px 30px 24px;
+      text-align: left;
+      box-shadow: 0 16px 40px rgba(45, 38, 56, 0.07);
+      position: relative;
+      margin-bottom: 26px;
+    }
+
+    .letter-greeting {
+      font-family: 'Caveat', cursive;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.42rem;
+      line-height: 1.55;
+      color: #3f384c;
+      min-height: 105px;
+      white-space: pre-wrap;
+    }
+
+    .letter-signoff {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+      margin-top: 14px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .letter-signoff.show {
+      opacity: 1;
+    }
+
+    .forgive-box {
+      width: 100%;
+      max-width: 460px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.6s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .forgive-box.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .forgive-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .meter-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .meter-track {
+      width: 240px;
+      height: 7px;
+      background: rgba(124, 93, 250, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 28%;
+      background: linear-gradient(90deg, #ff7eb3, #7c5dfa);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .meter-status {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      min-height: 20px;
+    }
+
+    .btn-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .forgive-yes-btn {
+      background: linear-gradient(135deg, #8f72ff 0%, #6b4ce6 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 38px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(107, 76, 230, 0.38);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .forgive-yes-btn:hover {
+      box-shadow: 0 14px 32px rgba(107, 76, 230, 0.5);
+    }
+
+    .think-again-btn {
+      background: #fff;
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .think-again-btn:hover {
+      background: #f5f2fa;
+      color: var(--text-main);
+    }
+
+    .waiting-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Stage 6: Celebration & Photo Carousel */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .streamers-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .streamers-svg.show {
+      opacity: 0.85;
+    }
+
+    .carousel-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 20px;
+      width: 100%;
+      max-width: 580px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 26px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(45, 38, 56, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .polaroid.side {
+      width: 135px;
+      height: 165px;
+      opacity: 0.78;
+      transform: scale(0.92) rotate(-3deg);
+    }
+
+    .polaroid.side.right {
+      transform: scale(0.92) rotate(3deg);
+    }
+
+    .polaroid.center {
+      width: 185px;
+      height: 220px;
+      opacity: 1;
+      transform: scale(1.04);
+      z-index: 3;
+      box-shadow: 0 18px 40px rgba(124, 93, 250, 0.2);
+    }
+
+    .dots-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(124, 93, 250, 0.25);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--purple-primary);
+    }
+
+    .final-quote-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 24px;
+      max-width: 440px;
+      box-shadow: 0 8px 24px rgba(45, 38, 56, 0.05);
+    }
+
+    .final-quote-card p {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .final-quote-card span {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 520px) {
+      .polaroid.side { width: 92px; height: 120px; }
+      .polaroid.center { width: 148px; height: 180px; }
+      .letter-card { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Ambient Hearts -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Celebration Streamers & Confetti -->
+  <svg class="streamers-svg" id="streamersSvg" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="none">
+    <path d="M-40,180 C180,90 260,340 480,220 C680,110 860,310 1240,140" stroke="#7c5dfa" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+    <path d="M-30,560 C210,430 340,680 590,520 C820,380 990,620 1250,470" stroke="#f7c948" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+    <path d="M160,-30 C240,210 90,420 260,640 C350,750 280,820 310,850" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <path d="M980,-20 C880,220 1080,410 910,660 C830,770 920,830 890,860" stroke="#ff758f" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  </svg>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- STAGE 1: I Know I Hurt You -->
+  <section class="stage active" id="stage1">
+    <div class="illustration-wrap bounce-gentle">
+      <!-- Two Cute Bears Hugging / Comforting SVG -->
+      <svg width="160" height="135" viewBox="0 0 160 135">
+        <!-- Floating Mini Hearts -->
+        <text x="24" y="34" font-size="16" class="pulse-heart">💙</text>
+        <text x="122" y="30" font-size="15" class="pulse-heart">💜</text>
+        <!-- Left Cream Bear -->
+        <circle cx="52" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
+        <circle cx="76" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
+        <ellipse cx="64" cy="68" rx="22" ry="20" fill="#fff8ee" stroke="#5a4a42" stroke-width="2.5"/>
+        <circle cx="57" cy="66" r="2.3" fill="#5a4a42"/>
+        <circle cx="71" cy="66" r="2.3" fill="#5a4a42"/>
+        <ellipse cx="52" cy="71" rx="3.5" ry="2" fill="#ffb3c1"/>
+        <path d="M61 73 Q64 76 67 73" stroke="#5a4a42" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M46 88 Q64 82 80 88 L82 116 Q64 120 44 116 Z" fill="#fff8ee" stroke="#5a4a42" stroke-width="2.5"/>
+        <!-- Right Brown Bear -->
+        <circle cx="88" cy="48" r="10" fill="#c69c72" stroke="#5a4a42" stroke-width="2.5"/>
+        <circle cx="112" cy="48" r="10" fill="#c69c72" stroke="#5a4a42" stroke-width="2.5"/>
+        <ellipse cx="100" cy="68" rx="22" ry="20" fill="#d8b088" stroke="#5a4a42" stroke-width="2.5"/>
+        <circle cx="93" cy="66" r="2.3" fill="#5a4a42"/>
+        <circle cx="107" cy="66" r="2.3" fill="#5a4a42"/>
+        <ellipse cx="112" cy="71" rx="3.5" ry="2" fill="#ffb3c1"/>
+        <path d="M97 73 Q100 76 103 73" stroke="#5a4a42" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M82 88 Q100 82 116 88 L118 116 Q100 120 80 116 Z" fill="#d8b088" stroke="#5a4a42" stroke-width="2.5"/>
+        <!-- Hug Arm -->
+        <path d="M76 96 Q88 102 96 95" stroke="#5a4a42" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="serif-title">I Know I Hurt You</h1>
+    <p class="subtitle" id="sub1"></p>
+    <button class="pill-btn hidden-btn" id="btn1" onclick="goToStage(2)">Continue →</button>
+  </section>
+
+  <!-- STAGE 2: You Mean Everything -->
+  <section class="stage" id="stage2">
+    <div class="illustration-wrap bounce-gentle">
+      <!-- Cute Mochi Pillow Holding Heart SVG -->
+      <svg width="160" height="135" viewBox="0 0 160 135">
+        <text x="20" y="42" font-size="16" class="pulse-heart">💗</text>
+        <text x="126" y="45" font-size="16" class="pulse-heart">💖</text>
+        <path d="M42 42 Q80 32 118 42 Q128 76 118 108 Q80 118 42 108 Q32 76 42 42 Z" fill="#fffdf9" stroke="#5a4a42" stroke-width="2.6"/>
+        <!-- Sad Puppy Eyes -->
+        <circle cx="64" cy="68" r="3.2" fill="#5a4a42"/>
+        <circle cx="96" cy="68" r="3.2" fill="#5a4a42"/>
+        <circle cx="63" cy="67" r="1" fill="#fff"/>
+        <circle cx="95" cy="67" r="1" fill="#fff"/>
+        <path d="M58 61 L67 64" stroke="#5a4a42" stroke-width="2" stroke-linecap="round"/>
+        <path d="M102 61 L93 64" stroke="#5a4a42" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="55" cy="75" rx="4.5" ry="2.5" fill="#ffb3c1"/>
+        <ellipse cx="105" cy="75" rx="4.5" ry="2.5" fill="#ffb3c1"/>
+        <path d="M76 76 Q80 73 84 76" stroke="#5a4a42" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Little Heart Held in Center -->
+        <path d="M80 98 C80 98 67 89 67 82 C67 78 71 75 75 75 C77.5 75 79.2 76.5 80 78 C80.8 76.5 82.5 75 85 75 C89 75 93 78 93 82 C93 89 80 98 80 98 Z" fill="#ff6b8b" stroke="#5a4a42" stroke-width="1.8" class="pulse-heart"/>
+      </svg>
+    </div>
+    <h1 class="serif-title">You Mean Everything</h1>
+    <p class="subtitle" id="sub2"></p>
+    <button class="pill-btn hidden-btn" id="btn2" onclick="goToStage(3)">Next →</button>
+  </section>
+
+  <!-- STAGE 3: I'm Truly Sorry -->
+  <section class="stage" id="stage3">
+    <div class="illustration-wrap bounce-gentle">
+      <!-- Apologetic Panda / Bear Bowing SVG -->
+      <svg width="160" height="135" viewBox="0 0 160 135">
+        <text x="118" y="34" font-size="16" class="pulse-heart">💜</text>
+        <circle cx="54" cy="44" r="11" fill="#4a4252"/>
+        <circle cx="106" cy="44" r="11" fill="#4a4252"/>
+        <ellipse cx="80" cy="72" rx="32" ry="28" fill="#ffffff" stroke="#4a4252" stroke-width="2.6"/>
+        <!-- Eye Patches -->
+        <ellipse cx="67" cy="70" rx="7" ry="5.5" transform="rotate(-15 67 70)" fill="#4a4252"/>
+        <ellipse cx="93" cy="70" rx="7" ry="5.5" transform="rotate(15 93 70)" fill="#4a4252"/>
+        <circle cx="68" cy="69" r="2.2" fill="#fff"/>
+        <circle cx="92" cy="69" r="2.2" fill="#fff"/>
+        <ellipse cx="80" cy="78" rx="4" ry="2.8" fill="#4a4252"/>
+        <path d="M75 84 Q80 87 85 84" stroke="#4a4252" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="58" cy="80" rx="4.5" ry="2.5" fill="#ffb3c1"/>
+        <ellipse cx="102" cy="80" rx="4.5" ry="2.5" fill="#ffb3c1"/>
+        <!-- Paws Together -->
+        <ellipse cx="73" cy="102" rx="8" ry="10" fill="#4a4252"/>
+        <ellipse cx="87" cy="102" rx="8" ry="10" fill="#4a4252"/>
+      </svg>
+    </div>
+    <h1 class="serif-title">I'm Truly Sorry</h1>
+    <p class="subtitle" id="sub3"></p>
+    <button class="pill-btn hidden-btn" id="btn3" onclick="goToStage(4)">Read My Letter 💌</button>
+  </section>
+
+  <!-- STAGE 4: Golden Envelope -->
+  <section class="stage" id="stage4">
+    <p class="env-caption">I wanted to say this the right way, here it goes...</p>
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="envelope-letter-preview">
+        <div style="width: 65%; height: 6px; background: #ece5d5; border-radius: 4px; margin-bottom: 8px;"></div>
+        <div style="width: 85%; height: 6px; background: #ece5d5; border-radius: 4px; margin-bottom: 12px;"></div>
+        <div class="preview-hearts">
+          <span>💙</span><span>❤️</span>
+        </div>
+      </div>
+      <div class="envelope-pocket"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">♥</div>
+    </div>
+    <div class="tap-hint" id="tapHint">Tap to open</div>
+  </section>
+
+  <!-- STAGE 5: Letter & Forgiveness Prompt -->
+  <section class="stage" id="stage5">
+    <div class="letter-card">
+      <div class="letter-greeting" id="letterGreeting"></div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-signoff" id="letterSignoff"></div>
+    </div>
+
+    <div class="forgive-box" id="forgiveBox">
+      <h2 class="forgive-title">Can you forgive me? 🥺</h2>
+      <div class="meter-label">HOW CLOSE ARE WE?</div>
+      <div class="meter-track">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+      <div class="meter-status" id="meterStatus">Still waiting for your smile...</div>
+
+      <div class="btn-cluster">
+        <button class="forgive-yes-btn" id="forgiveYesBtn" onclick="acceptForgiveness()">I forgive you 💜</button>
+        <button class="think-again-btn" id="thinkAgainBtn" onclick="handleThinkAgain()">Think Again 🙈</button>
+      </div>
+
+      <div class="waiting-note">💙 <span id="waitingText">Your baby is right here, waiting...</span></div>
+    </div>
+  </section>
+
+  <!-- STAGE 6: Celebration & Memory Carousel -->
+  <section class="stage" id="stage6">
+    <h1 class="serif-title">You have no idea what this means 💙</h1>
+    <p class="subtitle" style="margin-bottom: 8px;">You just made my whole day. Thank you, Buji.</p>
+
+    <div class="carousel-row" id="carouselRow"></div>
+    <div class="dots-row" id="dotsRow"></div>
+
+    <div class="final-quote-card">
+      <p>"From this moment on, I promise to listen better, care deeper, and never take a single second with you for granted."</p>
+      <span>Forever yours 💙</span>
+    </div>
+  </section>
+
+  <script>
+    // ==========================================
+    // PERSONALIZATION CONFIG (Edit freely!)
+    // ==========================================
+    const CONFIG = {
+      recipientName: "Buji",
+      signOff: "— Your baby 💙",
+      stage1Text: "I never wanted to be the reason you felt this way 😔",
+      stage2Text: "I want to do better, not just say sorry 🤍",
+      stage3Text: "I want to make it up to you ✨",
+      letterParagraph:
+        "You didn't deserve the way I spoke to you. I'm sorry, Buji.\n\n" +
+        "When you're upset with me, everything feels incomplete. You mean more to me than my pride or any silly argument ever could, and I promise to always choose us first.",
+      // Replace these URLs with your own photos in your GitHub repo (e.g. "photo1.jpg", "photo2.jpg", "photo3.jpg")
+      photos: [
+        "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80"
+      ]
+    };
+
+    // ==========================================
+    // FLOATING HEARTS BACKGROUND
+    // ==========================================
+    const heartsContainer = document.getElementById("floatingHearts");
+    const heartSymbols = ["💙", "💜", "🤍", "🩵"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "bg-heart";
+      span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.fontSize = 12 + Math.random() * 12 + "px";
+      span.style.animationDuration = 9 + Math.random() * 10 + "s";
+      span.style.animationDelay = Math.random() * 8 + "s";
+      heartsContainer.appendChild(span);
+    }
+
+    // ==========================================
+    // TYPEWRITER UTILITY
+    // ==========================================
+    function typeText(element, text, speed = 34, callback) {
+      element.textContent = "";
+      let idx = 0;
+      const timer = setInterval(() => {
+        element.textContent += text.charAt(idx);
+        idx++;
+        if (idx >= text.length) {
+          clearInterval(timer);
+          if (callback) callback();
+        }
+      }, speed);
+    }
+
+    // Start Stage 1 automatically
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("letterGreeting").textContent = `Hi ${CONFIG.recipientName}, 💙`;
+      document.getElementById("letterSignoff").textContent = CONFIG.signOff;
+
+      typeText(document.getElementById("sub1"), CONFIG.stage1Text, 32, () => {
+        document.getElementById("btn1").classList.replace("hidden-btn", "visible-btn");
+      });
+    });
+
+    // ==========================================
+    // STAGE NAVIGATION
+    // ==========================================
+    function goToStage(num) {
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      const next = document.getElementById("stage" + num);
+      next.classList.add("active");
+
+      if (num === 2) {
+        typeText(document.getElementById("sub2"), CONFIG.stage2Text, 32, () => {
+          document.getElementById("btn2").classList.replace("hidden-btn", "visible-btn");
+        });
+      } else if (num === 3) {
+        typeText(document.getElementById("sub3"), CONFIG.stage3Text, 32, () => {
+          document.getElementById("btn3").classList.replace("hidden-btn", "visible-btn");
+        });
+      } else if (num === 5) {
+        startLetterReveal();
+      } else if (num === 6) {
+        initCarousel();
+        launchCelebration();
+      }
+    }
+
+    // ==========================================
+    // STAGE 4: ENVELOPE INTERACTION
+    // ==========================================
+    let envelopeOpened = false;
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      const wrapper = document.getElementById("envelopeWrapper");
+      wrapper.classList.add("opened");
+      document.getElementById("tapHint").textContent = "Opening your note...";
+      setTimeout(() => {
+        goToStage(5);
+      }, 1250);
+    }
+
+    // ==========================================
+    // STAGE 5: LETTER & PLAYFUL FORGIVENESS
+    // ==========================================
+    function startLetterReveal() {
+      const bodyEl = document.getElementById("letterBody");
+      typeText(bodyEl, CONFIG.letterParagraph, 26, () => {
+        document.getElementById("letterSignoff").classList.add("show");
+        setTimeout(() => {
+          document.getElementById("forgiveBox").classList.add("show");
+        }, 450);
+      });
+    }
+
+    let thinkCount = 0;
+    const meterMessages = [
+      "Are you sure? Look at that puppy face 🥺",
+      "Getting warmer... almost at a smile 💙",
+      "Okay, my heart is melting right now ✨",
+      "You know you want to press the purple button 💜"
+    ];
+    const thinkLabels = [
+      "Think Again 🙈",
+      "Still thinking? 🤔",
+      "One more chance? 🥺",
+      "Okay fine, almost forgiven 💕"
+    ];
+
+    function handleThinkAgain() {
+      thinkCount++;
+      const yesBtn = document.getElementById("forgiveYesBtn");
+      const thinkBtn = document.getElementById("thinkAgainBtn");
+      const fill = document.getElementById("meterFill");
+      const status = document.getElementById("meterStatus");
+
+      const scale = Math.min(1 + thinkCount * 0.16, 1.75);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      const progress = Math.min(28 + thinkCount * 18, 95);
+      fill.style.width = progress + "%";
+
+      status.textContent = meterMessages[(thinkCount - 1) % meterMessages.length];
+      thinkBtn.textContent = thinkLabels[Math.min(thinkCount, thinkLabels.length - 1)];
+
+      if (thinkCount >= 4) {
+        thinkBtn.style.opacity = "0.45";
+      }
+    }
+
+    function acceptForgiveness() {
+      document.getElementById("meterFill").style.width = "100%";
+      goToStage(6);
+    }
+
+    // ==========================================
+    // STAGE 6: CAROUSEL & CONFETTI CELEBRATION
+    // ==========================================
+    let currentPhotoIdx = 1;
+
+    function initCarousel() {
+      renderCarousel();
+      setInterval(() => {
+        currentPhotoIdx = (currentPhotoIdx + 1) % CONFIG.photos.length;
+        renderCarousel();
+      }, 3600);
+    }
+
+    function renderCarousel() {
+      const row = document.getElementById("carouselRow");
+      const dots = document.getElementById("dotsRow");
+      const total = CONFIG.photos.length;
+
+      const leftIdx = (currentPhotoIdx - 1 + total) % total;
+      const rightIdx = (currentPhotoIdx + 1) % total;
+
+      row.innerHTML = `
+        <div class="polaroid side" onclick="selectPhoto(${leftIdx})">
+          <img src="${CONFIG.photos[leftIdx]}" alt="Memory ${leftIdx + 1}" />
+        </div>
+        <div class="polaroid center">
+          <img src="${CONFIG.photos[currentPhotoIdx]}" alt="Memory ${currentPhotoIdx + 1}" />
+        </div>
+        <div class="polaroid side right" onclick="selectPhoto(${rightIdx})">
+          <img src="${CONFIG.photos[rightIdx]}" alt="Memory ${rightIdx + 1}" />
+        </div>
+      `;
+
+      dots.innerHTML = CONFIG.photos
+        .map((_, idx) => `<div class="dot ${idx === currentPhotoIdx ? "active" : ""}" onclick="selectPhoto(${idx})"></div>`)
+        .join("");
+    }
+
+    function selectPhoto(idx) {
+      currentPhotoIdx = idx;
+      renderCarousel();
+    }
+
+    function launchCelebration() {
+      document.getElementById("streamersSvg").classList.add("show");
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#7c5dfa", "#f7c948", "#ff6b8b", "#4cc9f0", "#38b000", "#ff9f1c"];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 2.2 + Math.random() * 3.4,
+        speedX: -1.5 + Math.random() * 3,
+        rot: Math.random() * 360,
+        rotSpeed: -4 + Math.random() * 8
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += p.rotSpeed;
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
