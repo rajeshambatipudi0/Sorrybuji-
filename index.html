@@ -10,12 +10,12 @@
   <style>
     :root {
       --bg-cream: #fcfaf5;
-      --bg-warm: #f7f2e7;
+      --bg-warm: #f6f0e3;
       --text-main: #2d2638;
       --text-muted: #6e677a;
       --purple-primary: #7c5dfa;
       --purple-dark: #5e3fe0;
-      --purple-glow: rgba(124, 93, 250, 0.35);
+      --purple-glow: rgba(124, 93, 250, 0.34);
       --gold-env: #f7c948;
       --gold-env-dark: #e2b027;
       --gold-env-flap: #f3bd2e;
@@ -32,7 +32,7 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 35%, #ffffff 0%, var(--bg-cream) 55%, var(--bg-warm) 100%);
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, var(--bg-cream) 58%, var(--bg-warm) 100%);
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-main);
       overflow-x: hidden;
@@ -40,9 +40,10 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      padding-bottom: 56px;
     }
 
-    /* Floating Background Hearts & Sparkles */
+    /* Floating Ambient Hearts & Sparkles */
     .floating-hearts {
       position: fixed;
       inset: 0;
@@ -55,7 +56,7 @@
       position: absolute;
       bottom: -40px;
       font-size: 16px;
-      opacity: 0.48;
+      opacity: 0.45;
       animation: floatUp linear infinite;
     }
 
@@ -64,16 +65,138 @@
         transform: translateY(0) scale(0.85) rotate(0deg);
         opacity: 0;
       }
-      15% {
-        opacity: 0.52;
-      }
-      85% {
-        opacity: 0.45;
-      }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.45; }
       100% {
         transform: translateY(-110vh) scale(1.15) rotate(18deg);
         opacity: 0;
       }
+    }
+
+    /* Top-Right Media & Music Controls */
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-chip {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(45, 38, 56, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .mini-chip:hover {
+      transform: translateY(-1px);
+      background: #fff;
+    }
+
+    /* Media Upload Drawer Modal */
+    .media-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 23, 38, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .media-modal-backdrop.open {
+      display: flex;
+    }
+
+    .media-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--paper-cream);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 22px 50px rgba(28, 23, 38, 0.22);
+      text-align: left;
+      user-select: auto;
+    }
+
+    .media-modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .media-modal p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .upload-box {
+      border: 1.5px dashed rgba(124, 93, 250, 0.35);
+      background: #faf7ff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .upload-label-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .upload-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .preview-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .preview-strip img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .secondary-btn {
+      background: #f1edf7;
+      color: var(--text-main);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
     }
 
     /* Stage Container */
@@ -87,7 +210,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      animation: fadeScaleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeScaleIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .stage.active {
@@ -97,7 +220,7 @@
     @keyframes fadeScaleIn {
       from {
         opacity: 0;
-        transform: translateY(16px) scale(0.97);
+        transform: translateY(14px) scale(0.97);
       }
       to {
         opacity: 1;
@@ -109,7 +232,7 @@
     .illustration-wrap {
       width: 165px;
       height: 145px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -325,7 +448,7 @@
 
     .tap-hint {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid var(--card-border);
       padding: 6px 16px;
       border-radius: 999px;
@@ -459,10 +582,6 @@
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
     }
 
-    .forgive-yes-btn:hover {
-      box-shadow: 0 14px 32px rgba(107, 76, 230, 0.5);
-    }
-
     .think-again-btn {
       background: #fff;
       color: var(--text-muted);
@@ -474,11 +593,6 @@
       font-family: inherit;
       cursor: pointer;
       transition: all 0.25s ease;
-    }
-
-    .think-again-btn:hover {
-      background: #f5f2fa;
-      color: var(--text-main);
     }
 
     .waiting-note {
@@ -501,8 +615,8 @@
       justify-content: center;
       gap: 20px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px dashed rgba(124, 93, 250, 0.28);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1.5px dashed rgba(124, 93, 250, 0.3);
       overflow: hidden;
     }
 
@@ -519,10 +633,6 @@
       box-shadow: 0 10px 26px rgba(107, 76, 230, 0.38);
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 2;
-    }
-
-    .yes-apology-btn:hover {
-      transform: scale(1.06);
     }
 
     .no-runaway-btn {
@@ -575,15 +685,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin: 18px 0 20px;
+      gap: 12px;
+      margin: 18px 0 18px;
       width: 100%;
-      max-width: 580px;
+      max-width: 620px;
     }
 
     .polaroid {
       background: #fff;
-      padding: 10px 10px 26px;
+      padding: 10px 10px 24px;
       border-radius: 12px;
       box-shadow: 0 12px 28px rgba(45, 38, 56, 0.12);
       border: 1px solid rgba(0, 0, 0, 0.05);
@@ -601,8 +711,8 @@
     }
 
     .polaroid.side {
-      width: 135px;
-      height: 165px;
+      width: 125px;
+      height: 155px;
       opacity: 0.78;
       transform: scale(0.92) rotate(-3deg);
     }
@@ -643,7 +753,7 @@
     }
 
     .final-quote-card {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid var(--card-border);
       border-radius: 16px;
@@ -667,8 +777,8 @@
     }
 
     @media (max-width: 520px) {
-      .polaroid.side { width: 92px; height: 120px; }
-      .polaroid.center { width: 148px; height: 180px; }
+      .polaroid.side { width: 88px; height: 116px; }
+      .polaroid.center { width: 146px; height: 178px; }
       .letter-card { padding: 22px 20px; }
       .apology-arena { height: 210px; }
     }
@@ -676,8 +786,40 @@
 </head>
 <body>
 
-  <!-- Floating Ambient Hearts -->
+  <!-- Floating Ambient Hearts & Sparkles -->
   <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Top Controls: Upload Media (Up to 5 Photos + 1 Audio) & Music Toggle -->
+  <div class="top-controls">
+    <button class="mini-chip" id="musicToggleBtn" onclick="toggleAudio()">🎵 Play Audio</button>
+    <button class="mini-chip" onclick="openMediaModal()">📷 5 Photos + 1 Audio</button>
+  </div>
+
+  <!-- Media Upload Modal -->
+  <div class="media-modal-backdrop" id="mediaModalBackdrop">
+    <div class="media-modal">
+      <h3>Add Your 5 Photos &amp; 1 Audio Track 💙</h3>
+      <p>Choose up to 5 photos for the final memory carousel and 1 audio file (MP3, WAV, M4A) to play softly in the background.</p>
+
+      <div class="upload-box">
+        <label class="upload-label-title" for="photoInput">Photos (up to 5)</label>
+        <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotosSelected(event)" />
+        <div class="upload-status" id="photoStatus">Using default photos (0 of 5 custom selected)</div>
+        <div class="preview-strip" id="photoPreviewStrip"></div>
+      </div>
+
+      <div class="upload-box">
+        <label class="upload-label-title" for="audioInput">Background Audio Track (1 file)</label>
+        <input type="file" id="audioInput" accept="audio/*" onchange="handleAudioSelected(event)" />
+        <div class="upload-status" id="audioStatus">No custom audio selected yet</div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="secondary-btn" onclick="clearSavedMedia()">Reset</button>
+        <button class="pill-btn" style="padding: 9px 22px; font-size: 0.88rem;" onclick="closeMediaModal()">Done ✨</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Celebration Streamers & Confetti -->
   <svg class="streamers-svg" id="streamersSvg" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="none">
@@ -840,7 +982,7 @@
     <div class="no-tease-text" id="noTeaseText">Tap Yes if your heart has forgiven me 💙</div>
   </section>
 
-  <!-- STAGE 7: Celebration & Memory Carousel -->
+  <!-- STAGE 7: Celebration & 5-Photo Carousel -->
   <section class="stage" id="stage7">
     <h1 class="serif-title">You have no idea what this means 💙</h1>
     <p class="subtitle" style="margin-bottom: 8px;">You just made my whole day. Thank you, Buji ❤️✨</p>
@@ -854,9 +996,11 @@
     </div>
   </section>
 
+  <audio id="bgAudio" loop></audio>
+
   <script>
     // ==========================================
-    // PERSONALIZATION CONFIG (Edit freely!)
+    // DEFAULT CONFIG (Optional repo-hosted files)
     // ==========================================
     const CONFIG = {
       recipientName: "Buji",
@@ -867,13 +1011,174 @@
       letterParagraph:
         "You didn't deserve the way I spoke to you. I'm really sorry, Buji 🥺💙\n\n" +
         "When you're upset with me, my whole day feels off. You mean more to me than any silly argument ever could, and I promise to always listen better and choose us first ❤️✨",
-      // Replace these with your own photos in the repo root (e.g. "photo1.jpg", "photo2.jpg", "photo3.jpg")
-      photos: [
+      defaultPhotos: [
         "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
         "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80"
-      ]
+        "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80"
+      ],
+      defaultAudioUrl: ""
     };
+
+    let activePhotos = [...CONFIG.defaultPhotos];
+    let activeAudioUrl = CONFIG.defaultAudioUrl;
+    let activeAudioName = "";
+
+    // ==========================================
+    // INDEXEDDB FOR 5 PHOTOS + 1 AUDIO TRACK
+    // ==========================================
+    function openMediaDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open("ForBujiMediaDB", 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("media")) {
+            db.createObjectStore("media");
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveMediaToDb(key, value) {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("media", "readwrite");
+        tx.objectStore("media").put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getMediaFromDb(key) {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("media", "readonly");
+        const req = tx.objectStore("media").get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function clearMediaInDb() {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("media", "readwrite");
+        tx.objectStore("media").clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function loadSavedMedia() {
+      try {
+        const savedPhotos = await getMediaFromDb("photos");
+        if (Array.isArray(savedPhotos) && savedPhotos.length > 0) {
+          activePhotos = savedPhotos.slice(0, 5);
+          renderPhotoPreview(activePhotos);
+          document.getElementById("photoStatus").textContent = `${activePhotos.length} custom photo(s) loaded`;
+        }
+        const savedAudio = await getMediaFromDb("audio");
+        if (savedAudio && savedAudio.dataUrl) {
+          activeAudioUrl = savedAudio.dataUrl;
+          activeAudioName = savedAudio.name || "Custom track";
+          const audioEl = document.getElementById("bgAudio");
+          audioEl.src = activeAudioUrl;
+          document.getElementById("audioStatus").textContent = `Loaded: ${activeAudioName}`;
+        }
+      } catch (_) {}
+    }
+
+    function openMediaModal() {
+      document.getElementById("mediaModalBackdrop").classList.add("open");
+    }
+
+    function closeMediaModal() {
+      document.getElementById("mediaModalBackdrop").classList.remove("open");
+      if (document.getElementById("stage7").classList.contains("active")) {
+        currentPhotoIdx = 0;
+        renderCarousel();
+      }
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoPreview(list) {
+      const strip = document.getElementById("photoPreviewStrip");
+      strip.innerHTML = list.map(src => `<img src="${src}" alt="Preview" />`).join("");
+    }
+
+    async function handlePhotosSelected(e) {
+      const files = Array.from(e.target.files || []).slice(0, 5);
+      if (!files.length) return;
+      const urls = await Promise.all(files.map(readFileAsDataUrl));
+      activePhotos = urls;
+      await saveMediaToDb("photos", urls);
+      renderPhotoPreview(urls);
+      document.getElementById("photoStatus").textContent = `${urls.length} of 5 photo(s) saved`;
+    }
+
+    async function handleAudioSelected(e) {
+      const file = (e.target.files || [])[0];
+      if (!file) return;
+      const dataUrl = await readFileAsDataUrl(file);
+      activeAudioUrl = dataUrl;
+      activeAudioName = file.name;
+      await saveMediaToDb("audio", { name: file.name, dataUrl });
+      const audioEl = document.getElementById("bgAudio");
+      audioEl.src = dataUrl;
+      document.getElementById("audioStatus").textContent = `Loaded: ${file.name}`;
+      tryPlayAudio();
+    }
+
+    async function clearSavedMedia() {
+      await clearMediaInDb();
+      activePhotos = [...CONFIG.defaultPhotos];
+      activeAudioUrl = CONFIG.defaultAudioUrl;
+      activeAudioName = "";
+      document.getElementById("bgAudio").pause();
+      document.getElementById("bgAudio").removeAttribute("src");
+      document.getElementById("photoInput").value = "";
+      document.getElementById("audioInput").value = "";
+      document.getElementById("photoPreviewStrip").innerHTML = "";
+      document.getElementById("photoStatus").textContent = "Using default photos (0 of 5 custom selected)";
+      document.getElementById("audioStatus").textContent = "No custom audio selected yet";
+      document.getElementById("musicToggleBtn").textContent = "🎵 Play Audio";
+    }
+
+    function tryPlayAudio() {
+      const audioEl = document.getElementById("bgAudio");
+      if (!audioEl.src) return;
+      audioEl.play().then(() => {
+        document.getElementById("musicToggleBtn").textContent = "⏸ Pause Audio";
+      }).catch(() => {});
+    }
+
+    function toggleAudio() {
+      const audioEl = document.getElementById("bgAudio");
+      const btn = document.getElementById("musicToggleBtn");
+      if (!audioEl.src) {
+        openMediaModal();
+        return;
+      }
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          btn.textContent = "⏸ Pause Audio";
+        }).catch(() => {});
+      } else {
+        audioEl.pause();
+        btn.textContent = "🎵 Play Audio";
+      }
+    }
 
     // ==========================================
     // FLOATING HEARTS & SPARKLES BACKGROUND
@@ -916,12 +1221,14 @@
       });
 
       setupRunawayNoButton();
+      loadSavedMedia();
     });
 
     // ==========================================
     // STAGE NAVIGATION
     // ==========================================
     function goToStage(num) {
+      tryPlayAudio();
       document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
       const next = document.getElementById("stage" + num);
       next.classList.add("active");
@@ -951,6 +1258,7 @@
     function openEnvelope() {
       if (envelopeOpened) return;
       envelopeOpened = true;
+      tryPlayAudio();
       const wrapper = document.getElementById("envelopeWrapper");
       wrapper.classList.add("opened");
       document.getElementById("tapHint").textContent = "Opening your note... 💌";
@@ -1049,7 +1357,6 @@
       let newX = pad + Math.random() * (maxX - pad);
       let newY = pad + Math.random() * (maxY - pad);
 
-      // Keep "No" away from the center where "Yes" sits
       const centerX = arenaRect.width / 2;
       const centerY = arenaRect.height / 2;
       if (Math.abs(newX + btnW / 2 - centerX) < 85 && Math.abs(newY + btnH / 2 - centerY) < 48) {
@@ -1081,39 +1388,42 @@
     }
 
     // ==========================================
-    // STAGE 7: CAROUSEL & CONFETTI CELEBRATION
+    // STAGE 7: 5-PHOTO CAROUSEL & CONFETTI
     // ==========================================
-    let currentPhotoIdx = 1;
+    let currentPhotoIdx = 0;
+    let carouselTimer = null;
 
     function initCarousel() {
+      currentPhotoIdx = 0;
       renderCarousel();
-      setInterval(() => {
-        currentPhotoIdx = (currentPhotoIdx + 1) % CONFIG.photos.length;
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        currentPhotoIdx = (currentPhotoIdx + 1) % activePhotos.length;
         renderCarousel();
-      }, 3600);
+      }, 3400);
     }
 
     function renderCarousel() {
       const row = document.getElementById("carouselRow");
       const dots = document.getElementById("dotsRow");
-      const total = CONFIG.photos.length;
+      const total = activePhotos.length;
 
       const leftIdx = (currentPhotoIdx - 1 + total) % total;
       const rightIdx = (currentPhotoIdx + 1) % total;
 
       row.innerHTML = `
         <div class="polaroid side" onclick="selectPhoto(${leftIdx})">
-          <img src="${CONFIG.photos[leftIdx]}" alt="Memory ${leftIdx + 1}" />
+          <img src="${activePhotos[leftIdx]}" alt="Memory ${leftIdx + 1}" />
         </div>
         <div class="polaroid center">
-          <img src="${CONFIG.photos[currentPhotoIdx]}" alt="Memory ${currentPhotoIdx + 1}" />
+          <img src="${activePhotos[currentPhotoIdx]}" alt="Memory ${currentPhotoIdx + 1}" />
         </div>
         <div class="polaroid side right" onclick="selectPhoto(${rightIdx})">
-          <img src="${CONFIG.photos[rightIdx]}" alt="Memory ${rightIdx + 1}" />
+          <img src="${activePhotos[rightIdx]}" alt="Memory ${rightIdx + 1}" />
         </div>
       `;
 
-      dots.innerHTML = CONFIG.photos
+      dots.innerHTML = activePhotos
         .map((_, idx) => `<div class="dot ${idx === currentPhotoIdx ? "active" : ""}" onclick="selectPhoto(${idx})"></div>`)
         .join("");
     }
