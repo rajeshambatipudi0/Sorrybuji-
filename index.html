@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For You 💙</title>
+  <title>For You</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -43,6 +43,28 @@
       padding-bottom: 40px;
     }
 
+    .music-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(45, 38, 56, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      transform: translateY(-1px);
+    }
+
     .floating-hearts {
       position: fixed;
       inset: 0;
@@ -77,7 +99,7 @@
       z-index: 2;
       width: 100%;
       max-width: 680px;
-      padding: 24px 20px;
+      padding: 24px 18px;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -117,7 +139,7 @@
       background: var(--paper-cream);
       border: 1.5px solid rgba(124, 93, 250, 0.16);
       box-shadow: 0 18px 42px rgba(45, 38, 56, 0.09);
-      padding: 12px;
+      padding: 10px;
       margin-bottom: 14px;
       overflow: hidden;
     }
@@ -152,7 +174,7 @@
 
     h1.serif-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 10px;
@@ -160,11 +182,13 @@
     }
 
     p.subtitle {
-      font-size: 1.05rem;
+      font-size: clamp(0.95rem, 3.6vw, 1.05rem);
       color: var(--text-muted);
       min-height: 28px;
+      max-width: 92%;
       margin-bottom: 24px;
       font-weight: 500;
+      line-height: 1.45;
     }
 
     .pill-btn {
@@ -673,6 +697,8 @@
 </head>
 <body>
 
+  <button type="button" class="music-toggle" id="musicToggleBtn" onclick="toggleSong()">Play Song</button>
+
   <div class="floating-hearts" id="floatingHearts"></div>
 
   <svg class="streamers-svg" id="streamersSvg" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="none">
@@ -689,8 +715,6 @@
       <img id="coverArtImg" src="surprise_cover.png" alt="There's something for you, Buji"
         onerror="this.style.display='none'; document.getElementById('coverFallbackSvg').style.display='block';" />
       <svg id="coverFallbackSvg" style="display: none;" width="160" height="135" viewBox="0 0 160 135">
-        <text x="24" y="34" font-size="16" class="pulse-heart">💙</text>
-        <text x="122" y="30" font-size="15" class="pulse-heart">💜</text>
         <circle cx="52" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
         <circle cx="76" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
         <ellipse cx="64" cy="68" rx="22" ry="20" fill="#fff8ee" stroke="#5a4a42" stroke-width="2.5"/>
@@ -712,15 +736,13 @@
     </div>
     <h1 class="serif-title">I Know I Hurt You</h1>
     <p class="subtitle" id="sub1"></p>
-    <button class="pill-btn hidden-btn" id="btn1" onclick="goToStage(2)">Open your surprise ✨</button>
+    <button class="pill-btn hidden-btn" id="btn1" onclick="goToStage(2)">Continue →</button>
   </section>
 
   <!-- STAGE 2 -->
   <section class="stage" id="stage2">
     <div class="illustration-wrap bounce-gentle">
       <svg width="160" height="135" viewBox="0 0 160 135">
-        <text x="20" y="42" font-size="16" class="pulse-heart">💗</text>
-        <text x="126" y="45" font-size="16" class="pulse-heart">💖</text>
         <path d="M42 42 Q80 32 118 42 Q128 76 118 108 Q80 118 42 108 Q32 76 42 42 Z" fill="#fffdf9" stroke="#5a4a42" stroke-width="2.6"/>
         <circle cx="64" cy="68" r="3.2" fill="#5a4a42"/>
         <circle cx="96" cy="68" r="3.2" fill="#5a4a42"/>
@@ -743,7 +765,6 @@
   <section class="stage" id="stage3">
     <div class="illustration-wrap bounce-gentle">
       <svg width="160" height="135" viewBox="0 0 160 135">
-        <text x="118" y="34" font-size="16" class="pulse-heart">💜</text>
         <circle cx="54" cy="44" r="11" fill="#4a4252"/>
         <circle cx="106" cy="44" r="11" fill="#4a4252"/>
         <ellipse cx="80" cy="72" rx="32" ry="28" fill="#ffffff" stroke="#4a4252" stroke-width="2.6"/>
@@ -761,7 +782,7 @@
     </div>
     <h1 class="serif-title">I'm Truly Sorry</h1>
     <p class="subtitle" id="sub3"></p>
-    <button class="pill-btn hidden-btn" id="btn3" onclick="goToStage(4)">Read My Letter 💌</button>
+    <button class="pill-btn hidden-btn" id="btn3" onclick="goToStage(4)">Read My Letter</button>
   </section>
 
   <!-- STAGE 4 -->
@@ -773,7 +794,7 @@
         <div style="width: 65%; height: 6px; background: #ece5d5; border-radius: 4px; margin-bottom: 8px;"></div>
         <div style="width: 85%; height: 6px; background: #ece5d5; border-radius: 4px; margin-bottom: 12px;"></div>
         <div class="preview-hearts">
-          <span>💙</span><span>❤️</span>
+          <span>♥</span><span>♥</span>
         </div>
       </div>
       <div class="envelope-pocket"></div>
@@ -792,7 +813,7 @@
     </div>
 
     <div class="forgive-box" id="forgiveBox">
-      <h2 class="forgive-title">Can you forgive me? 🥺</h2>
+      <h2 class="forgive-title">Can you forgive me?</h2>
       <div class="meter-label">HOW CLOSE ARE WE?</div>
       <div class="meter-track">
         <div class="meter-fill" id="meterFill"></div>
@@ -800,11 +821,11 @@
       <div class="meter-status" id="meterStatus">Still waiting for your smile...</div>
 
       <div class="btn-cluster">
-        <button class="forgive-yes-btn" id="forgiveYesBtn" onclick="goToStage(6)">I forgive you 💜</button>
-        <button class="think-again-btn" id="thinkAgainBtn" onclick="handleThinkAgain()">Think Again 🙈</button>
+        <button class="forgive-yes-btn" id="forgiveYesBtn" onclick="goToStage(6)">I forgive you</button>
+        <button class="think-again-btn" id="thinkAgainBtn" onclick="handleThinkAgain()">Think Again</button>
       </div>
 
-      <div class="waiting-note">💙 <span id="waitingText">Your baby is right here, waiting...</span></div>
+      <div class="waiting-note"><span id="waitingText">Your baby is right here, waiting...</span></div>
     </div>
   </section>
 
@@ -812,8 +833,6 @@
   <section class="stage" id="stage6">
     <div class="illustration-wrap bounce-gentle" style="height: 120px; margin-bottom: 10px;">
       <svg width="140" height="115" viewBox="0 0 160 135">
-        <text x="22" y="36" font-size="18" class="pulse-heart">🥺</text>
-        <text x="120" y="36" font-size="18" class="pulse-heart">💙</text>
         <ellipse cx="80" cy="74" rx="34" ry="29" fill="#fff8ee" stroke="#5a4a42" stroke-width="2.6"/>
         <circle cx="52" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
         <circle cx="108" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
@@ -826,20 +845,20 @@
         <path d="M75 82 Q80 86 85 82" stroke="#5a4a42" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
-    <h1 class="serif-title">Will you accept my apologies? 🥺</h1>
-    <p class="subtitle" style="margin-bottom: 10px;">One last promise before we celebrate, Buji 💙</p>
+    <h1 class="serif-title">Will you accept my apologies?</h1>
+    <p class="subtitle" style="margin-bottom: 10px;">One last promise before we celebrate, Buji</p>
 
     <div class="apology-arena" id="apologyArena">
-      <button class="yes-apology-btn" id="yesApologyBtn" onclick="acceptApologyFinal()">Yes 💜</button>
-      <button class="no-runaway-btn" id="noRunawayBtn">No 🙈</button>
+      <button class="yes-apology-btn" id="yesApologyBtn" onclick="acceptApologyFinal()">Yes</button>
+      <button class="no-runaway-btn" id="noRunawayBtn">No</button>
     </div>
 
-    <div class="no-tease-text" id="noTeaseText">Tap Yes if your heart has forgiven me 💙</div>
+    <div class="no-tease-text" id="noTeaseText">Tap Yes if your heart has forgiven me</div>
   </section>
 
   <!-- STAGE 7 -->
   <section class="stage" id="stage7">
-    <h1 class="serif-title">You have no idea what this means 💙</h1>
+    <h1 class="serif-title">You have no idea what this means</h1>
     <p class="subtitle" style="margin-bottom: 8px;">You just made my whole day. Thank you, Buji.</p>
 
     <div class="carousel-row" id="carouselRow"></div>
@@ -847,7 +866,7 @@
 
     <div class="final-quote-card">
       <p>"From this moment on, I promise to listen better, care deeper, and never take a single second with you for granted."</p>
-      <span>Forever yours 💙</span>
+      <span>Forever yours</span>
     </div>
   </section>
 
@@ -856,13 +875,14 @@
   <script>
     const CONFIG = {
       recipientName: "Buji",
-      signOff: "— Your baby 💙",
-      stage1Text: "I never wanted to be the reason you felt this way 😔",
-      stage2Text: "I want to do better, not just say sorry 🤍",
-      stage3Text: "I want to make it up to you ✨",
+      signOff: "— Your baby",
+      stage1Text: "I never wanted to be the reason you felt this way",
+      stage2Text: "I want to do better, not just say sorry",
+      stage3Text: "I want to make it up to you",
       letterParagraph:
         "You didn't deserve the way I spoke to you. I'm sorry, Buji.\n\n" +
         "When you're upset with me, everything feels incomplete. You mean more to me than my pride or any silly argument ever could, and I promise to always choose us first.",
+      coverImage: "surprise_cover.png",
       photos: [
         "photo1.jpg",
         "photo2.jpg",
@@ -875,32 +895,58 @@
 
     let audioUnlocked = false;
 
+    function updateMusicButton() {
+      const btn = document.getElementById("musicToggleBtn");
+      const audioEl = document.getElementById("bgAudio");
+      if (!btn || !audioEl) return;
+      btn.textContent = audioUnlocked && !audioEl.paused ? "Pause Song" : "Play Song";
+    }
+
     function initRepoAudio() {
       const audioEl = document.getElementById("bgAudio");
-      if (!CONFIG.audioTrack) return;
+      if (!audioEl || !CONFIG.audioTrack) return;
       audioEl.src = CONFIG.audioTrack;
       audioEl.load();
     }
 
     function tryPlayRepoAudio() {
       const audioEl = document.getElementById("bgAudio");
-      if (!audioEl || !audioEl.src) return;
+      if (!audioEl || !audioEl.src) return Promise.resolve();
       const p = audioEl.play();
       if (p && typeof p.then === "function") {
-        p.then(() => {
+        return p.then(() => {
           audioUnlocked = true;
-        }).catch(() => {});
+          updateMusicButton();
+        }).catch(() => {
+          updateMusicButton();
+        });
+      }
+      audioUnlocked = true;
+      updateMusicButton();
+      return Promise.resolve();
+    }
+
+    function toggleSong() {
+      const audioEl = document.getElementById("bgAudio");
+      if (!audioEl) return;
+      if (!audioEl.paused) {
+        audioEl.pause();
+        audioUnlocked = false;
+        updateMusicButton();
+      } else {
+        tryPlayRepoAudio();
       }
     }
 
     function armFirstInteractionAudio() {
       const unlockHandler = () => {
-        tryPlayRepoAudio();
-        if (audioUnlocked) {
-          document.removeEventListener("pointerdown", unlockHandler);
-          document.removeEventListener("touchstart", unlockHandler);
-          document.removeEventListener("click", unlockHandler);
-        }
+        tryPlayRepoAudio().then(() => {
+          if (audioUnlocked) {
+            document.removeEventListener("pointerdown", unlockHandler);
+            document.removeEventListener("touchstart", unlockHandler);
+            document.removeEventListener("click", unlockHandler);
+          }
+        });
       };
       document.addEventListener("pointerdown", unlockHandler, { passive: true });
       document.addEventListener("touchstart", unlockHandler, { passive: true });
@@ -908,11 +954,12 @@
     }
 
     const heartsContainer = document.getElementById("floatingHearts");
-    const heartSymbols = ["💙", "💜", "🤍", "🩵"];
-    for (let i = 0; i < 18; i++) {
+    const heartSymbols = ["♥", "♡"];
+    for (let i = 0; i < 16; i++) {
       const span = document.createElement("span");
       span.className = "bg-heart";
       span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.color = i % 2 === 0 ? "#8ea8ff" : "#c09cff";
       span.style.left = Math.random() * 100 + "vw";
       span.style.fontSize = 12 + Math.random() * 12 + "px";
       span.style.animationDuration = 9 + Math.random() * 10 + "s";
@@ -934,7 +981,11 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("letterGreeting").textContent = `Hi ${CONFIG.recipientName}, 💙`;
+      const coverEl = document.getElementById("coverArtImg");
+      if (coverEl && CONFIG.coverImage) {
+        coverEl.src = CONFIG.coverImage;
+      }
+      document.getElementById("letterGreeting").textContent = `Hi ${CONFIG.recipientName},`;
       document.getElementById("letterSignoff").textContent = CONFIG.signOff;
 
       typeText(document.getElementById("sub1"), CONFIG.stage1Text, 32, () => {
@@ -997,16 +1048,16 @@
 
     let thinkCount = 0;
     const meterMessages = [
-      "Are you sure? Look at that puppy face 🥺",
-      "Getting warmer... almost at a smile 💙",
-      "Okay, my heart is melting right now ✨",
-      "You know you want to press the purple button 💜"
+      "Are you sure? Look at that puppy face.",
+      "Getting warmer... almost at a smile.",
+      "Okay, my heart is melting right now.",
+      "You know you want to press the purple button."
     ];
     const thinkLabels = [
-      "Think Again 🙈",
-      "Still thinking? 🤔",
-      "One more chance? 🥺",
-      "Okay fine, almost forgiven 💕"
+      "Think Again",
+      "Still thinking?",
+      "One more chance?",
+      "Okay fine, almost forgiven"
     ];
 
     function handleThinkAgain() {
@@ -1032,11 +1083,11 @@
 
     let dodgeCount = 0;
     const teaseLines = [
-      "Nice try! That button is shy 🙈",
-      "Oops, too slow! Try Yes instead 💜",
-      "No is not an option today, Buji 🥺",
-      "My heart won't let you tap No 💙",
-      "Look how big the Yes button is getting ✨"
+      "Nice try! That button is shy.",
+      "Oops, too slow! Try Yes instead.",
+      "No is not an option today, Buji.",
+      "My heart won't let you tap No.",
+      "Look how big the Yes button is getting."
     ];
 
     function resetRunawayNoButton() {
@@ -1046,9 +1097,9 @@
       noBtn.style.position = "relative";
       noBtn.style.left = "0px";
       noBtn.style.top = "0px";
-      noBtn.textContent = "No 🙈";
+      noBtn.textContent = "No";
       yesBtn.style.transform = "scale(1)";
-      document.getElementById("noTeaseText").textContent = "Tap Yes if your heart has forgiven me 💙";
+      document.getElementById("noTeaseText").textContent = "Tap Yes if your heart has forgiven me";
     }
 
     function moveNoButtonAway(e) {
