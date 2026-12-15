@@ -110,6 +110,26 @@
       position: relative;
     }
 
+    .cover-art-card {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 22px;
+      background: var(--paper-cream);
+      border: 1.5px solid rgba(124, 93, 250, 0.16);
+      box-shadow: 0 18px 42px rgba(45, 38, 56, 0.09);
+      padding: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .cover-art-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
     .bounce-gentle {
       animation: gentleBob 2.6s ease-in-out infinite;
     }
@@ -665,8 +685,10 @@
 
   <!-- STAGE 1 -->
   <section class="stage active" id="stage1">
-    <div class="illustration-wrap bounce-gentle">
-      <svg width="160" height="135" viewBox="0 0 160 135">
+    <div class="cover-art-card bounce-gentle">
+      <img id="coverArtImg" src="surprise_cover.png" alt="There's something for you, Buji"
+        onerror="this.style.display='none'; document.getElementById('coverFallbackSvg').style.display='block';" />
+      <svg id="coverFallbackSvg" style="display: none;" width="160" height="135" viewBox="0 0 160 135">
         <text x="24" y="34" font-size="16" class="pulse-heart">💙</text>
         <text x="122" y="30" font-size="15" class="pulse-heart">💜</text>
         <circle cx="52" cy="48" r="10" fill="#f3e6d3" stroke="#5a4a42" stroke-width="2.5"/>
@@ -690,7 +712,7 @@
     </div>
     <h1 class="serif-title">I Know I Hurt You</h1>
     <p class="subtitle" id="sub1"></p>
-    <button class="pill-btn hidden-btn" id="btn1" onclick="goToStage(2)">Continue →</button>
+    <button class="pill-btn hidden-btn" id="btn1" onclick="goToStage(2)">Open your surprise ✨</button>
   </section>
 
   <!-- STAGE 2 -->
